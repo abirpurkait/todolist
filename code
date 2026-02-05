@@ -1,0 +1,38 @@
+todo={}
+num=0
+while True:
+    option=input("1>>Add a Task in To-Do List\n2>>Mark a Task as Complete\n3>Delete a Task\n4>Exit and Show all Tasks\nPlease enter an option-->")
+    if int(option)==1:
+        num+=1
+        task=input("Please enter task-->")
+        todo[num]=task+"----Pending"
+        print("Task Added")
+    elif int(option)==2:
+        print("--------Pending Tasks--------")
+        for i in todo:
+            if "Pending" in todo[i]:
+                print(i,"---",todo[i])
+        task_num=int(input("Please enter a Task Id from above to mark as complete-->"))
+        todo[task_num]=todo.get(task_num).replace("Pending","Complete")
+        print("Task marked as Complete")
+    elif int(option)==3:
+        print("-------All Tasks---------")
+        for i in todo:
+            print(i,"-----",todo[i])
+        task_num=int(input("Please enter Task Id to delete-->"))
+        todo.pop(task_num)
+    elif int(option)==4:
+        print("-------All Tasks---------")
+        for i in todo:
+            print(i, "-----", todo[i])
+        break
+    else:
+        print("Invalid Option, Try again")
+complete=0
+pending=0
+for i in todo:
+    if "Pending" in todo[i]:
+        pending+=1
+    else:
+        complete+=1
+print(f"-------------------\nComplete vs Pending Task-->{(complete/(complete+pending))*100:.2f}%")
